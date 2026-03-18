@@ -1,58 +1,146 @@
 # Agent Exam Harness
 
-This repository is an inheritance-based refactor of ECC for 2-hour agent-project coding exams.
+这是一个面向 **2 小时 AI coding 笔试** 的 agent 项目增强仓库。
 
-It is not a fresh greenfield rewrite, and it is not the original broad ECC product surface either. The active path is a compressed exam harness built from ECC's existing planning, search-first, TDD, verification, security, debugging, and documentation methods. The recovered source corpus is preserved read-only in [legacy/ecc-source/](/Users/a-znk/code/ai-coding-assessment-toolkit/legacy/ecc-source), and the explicit migration matrix lives in [docs/migration-report.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/migration-report.md).
+它不是从零新写的一套考试框架，也不是把原始 ECC 原封不动搬过来。它是基于 ECC 正文内容做的**继承式重构**：保留 ECC 里最有用的 planning、search-first、TDD、verification、security、debug、交付说明方法，再压缩成一个更适合考试使用的极简主路径。
 
-During an actual exam run, treat `legacy/ecc-source/` as archive material, not as the main path to follow.
+原始 ECC 源内容保留在 [legacy/ecc-source/](/Users/a-znk/code/ai-coding-assessment-toolkit/legacy/ecc-source)，迁移矩阵在 [docs/migration-report.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/migration-report.md)。考试实际使用时，把 `legacy/ecc-source/` 当作档案区，不要把它当主路径。
 
-## What This Repo Optimizes For
+## 这个仓库解决什么问题
 
-- higher delivery success in a 2-hour AI coding exam
-- lower context noise for the main agent
-- smaller skill surface with clearer trigger boundaries
-- clearer grading evidence for both AI scorers and human reviewers
-- reuse of ECC's real workflow experience instead of replacing it with brand-new generic text
+它主要解决 4 件事：
 
-## What It Supports
+- 帮你在 2 小时内快速收敛 scope
+- 帮 AI 助手更容易选对实现路径
+- 减少原始大而全仓库带来的上下文噪音
+- 让最终交付更适合 AI 评分器和人工评委阅读
 
-The active exam path is intentionally limited to four archetypes:
+## 支持哪些题型
+
+当前主路径只覆盖 4 类最常见的 agent 项目 archetype：
 
 1. `gateway / proxy / aggregator / BFF`
 2. `tool-using assistant / function-calling agent`
 3. `retrieval / knowledge assistant / lightweight RAG`
 4. `workflow / planner-executor / task automation`
 
-If a prompt drifts into multi-agent control planes, full RAG platforms, tenancy, billing, or complex orchestration, cut it down. That is inherited directly from ECC's anti-overdesign discipline, not added as marketing language.
+如果题目开始往这些方向发散，一般要主动裁剪：
 
-## Start Here
+- 多 agent control plane
+- 完整 RAG 平台
+- 多租户、计费、后台管理
+- 复杂 orchestration / scheduling / observability
 
-1. Read [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md).
-2. If skills are available, start with:
+## 先分清楚：哪些文档给人，哪些给 AI
+
+给你这个人类用户看的：
+
+- [README.md](/Users/a-znk/code/ai-coding-assessment-toolkit/README.md)
+- [docs/human-start-here.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/human-start-here.md)
+- [docs/exam-usage-guide.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/exam-usage-guide.md)
+- [prompts/zh-cn-scenario-prompts.md](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/zh-cn-scenario-prompts.md)
+
+主要给 AI 助手看的：
+
+- [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md)
+
+也就是说，`AGENTS.md` 不是默认给你先读的入口。它是为了 AI coding 环境自动读取仓库级指令而保留的。
+
+## 3 分钟快速上手
+
+如果你马上要做题，直接按这个顺序来：
+
+1. 先看 [docs/human-start-here.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/human-start-here.md)。
+2. 再看 [docs/exam-usage-guide.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/exam-usage-guide.md)。
+3. 如果环境支持 skills，让 AI 再去遵循 [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md) 和这些 skills：
    - [.agents/skills/mvp-scope-2h/SKILL.md](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/skills/mvp-scope-2h/SKILL.md)
    - [.agents/skills/agent-archetype-select/SKILL.md](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/skills/agent-archetype-select/SKILL.md)
    - [.agents/skills/agent-contract-first/SKILL.md](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/skills/agent-contract-first/SKILL.md)
-3. If skills are unavailable, paste [prompts/exam-kickoff.txt](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/exam-kickoff.txt) into your AI IDE.
-4. Use [templates/task-plan.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/task-plan.md) to define scope and [templates/contract-template.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/contract-template.md) to lock the contract.
-5. Implement the smallest runnable happy path.
-6. Add 1-3 critical-path tests.
-7. Write the final README using [templates/readme-outline.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/readme-outline.md).
-8. Run `./scripts/verify.sh`.
+4. 如果环境不支持 skills，直接复制 [prompts/exam-kickoff.txt](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/exam-kickoff.txt)。
+5. 如果你想直接用中文 prompt，去看 [prompts/zh-cn-scenario-prompts.md](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/zh-cn-scenario-prompts.md)。
+6. 用 [templates/task-plan.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/task-plan.md) 做范围收敛。
+7. 用 [templates/contract-template.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/contract-template.md) 先锁定 contract。
+8. 实现最小 happy path。
+9. 只补 1-3 个关键路径测试。
+10. 按 [templates/readme-outline.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/readme-outline.md) 收尾。
+11. 最后运行 `./scripts/verify.sh`。
 
-## Why These Six Skills Exist
+## 如果你是第一次用，建议这样读
 
-ECC originally spread this behavior across agents, commands, rules, and a large skill pool. The active path compresses that body of work into six exam-specific skills:
+为了最快进入状态，建议按下面顺序读：
 
-- `mvp-scope-2h`: planner + plan + search-first + context budgeting
-- `agent-archetype-select`: architect + harness-construction + backend/API pattern triage
-- `agent-contract-first`: architect + harness-construction + API/backend/security contract design
-- `minimal-test-gate`: tdd-guide + tdd-workflow + verification-loop + review discipline
-- `debug-fast-fail`: build-error-resolver + build-fix + verification-loop
-- `judge-facing-readme`: doc-updater + update-docs + save-session + verify
+1. [docs/human-start-here.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/human-start-here.md)
+作用：先帮你分清人类入口和 AI 入口，避免一上来走错文档。
 
-Each skill carries its own `Source Lineage` section so the migration is inspectable.
+2. [docs/exam-usage-guide.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/exam-usage-guide.md)
+作用：直接讲考试流程、时间切分、卡住时怎么切换模式。
 
-## Repo Map
+3. [docs/exam-archetypes.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/exam-archetypes.md)
+作用：先判断题目属于哪类，避免一上来写错方向。
+
+4. [docs/gateway-mvp-strategy.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/gateway-mvp-strategy.md)
+作用：如果题目明显像 gateway / proxy / BFF，这份最重要。
+
+5. [prompts/zh-cn-scenario-prompts.md](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/zh-cn-scenario-prompts.md)
+作用：直接复制中文 prompt 给 AI，用来开题、debug、写 README。
+
+6. [templates/task-plan.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/task-plan.md) + [templates/contract-template.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/contract-template.md)
+作用：在真正动手写代码之前，先把 scope 和 contract 固定住。
+
+## 这 6 个 skills 是干什么的
+
+原始 ECC 把这些能力分散在 agents、commands、rules 和大量 skills 里。现在压缩成 6 个考试型 skill：
+
+- `mvp-scope-2h`
+  作用：把题目压成 2 小时可交付范围
+- `agent-archetype-select`
+  作用：判断题目属于哪种 archetype
+- `agent-contract-first`
+  作用：先定义最小 contract 再实现
+- `minimal-test-gate`
+  作用：只补 1-3 个高价值测试
+- `debug-fast-fail`
+  作用：快速恢复主链路，不做大重构
+- `judge-facing-readme`
+  作用：生成面向评委的交付说明
+
+每个 skill 里都有 `Source Lineage`，能直接看到它继承了哪些 ECC 旧文件。
+
+## 中文 Prompt 模版在哪
+
+如果你希望 AI 助手直接按中文工作流推进，优先看这个文件：
+
+- [prompts/zh-cn-scenario-prompts.md](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/zh-cn-scenario-prompts.md)
+
+里面已经准备好的模版包括：
+
+- 通用开题
+- 范围收敛
+- Contract First
+- Debug 启动失败
+- Debug 测试失败
+- Gateway / Proxy / BFF
+- Tool-Using Assistant
+- Retrieval / Lightweight RAG
+- Workflow / Planner-Executor
+- Judge-Facing README 收尾
+- 让 AI 帮你继续改 prompt 的元提示
+
+## 推荐工作流
+
+如果你不想想太多，考试时直接按这个套路走：
+
+1. 先复述题目。
+2. 先选 archetype。
+3. 先做 scope 和 non-goals。
+4. 先定 contract。
+5. 再写最小主链路。
+6. 再补关键路径测试。
+7. 最后写 judge-facing README。
+
+不要反过来做，不要一上来就写抽象层，也不要一开始就追求“可扩展平台”。
+
+## 目录说明
 
 ```text
 .
@@ -68,13 +156,16 @@ Each skill carries its own `Source Lineage` section so the migration is inspecta
 │       └── judge-facing-readme/
 ├── docs/
 │   ├── exam-archetypes.md
+│   ├── exam-usage-guide.md
 │   ├── gateway-mvp-strategy.md
+│   ├── human-start-here.md
 │   ├── migration-report.md
 │   └── optional-subagent-usage.md
 ├── legacy/
 │   └── ecc-source/
 ├── prompts/
-│   └── exam-kickoff.txt
+│   ├── exam-kickoff.txt
+│   └── zh-cn-scenario-prompts.md
 ├── scripts/
 │   └── verify.sh
 └── templates/
@@ -84,36 +175,53 @@ Each skill carries its own `Source Lineage` section so the migration is inspecta
     └── task-plan.md
 ```
 
-## Working Style
+## 哪些内容是主路径，哪些是档案
 
-- one main agent owns final convergence
-- reuse-first before net-new implementation
-- contract before broad implementation
-- main happy path before extensibility
-- small test gate instead of broad coverage theater
-- README written for graders, not for release marketing
+主路径：
 
-Optional subagents remain available as a light analysis aid only. See [docs/optional-subagent-usage.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/optional-subagent-usage.md).
+- [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md)
+- [.agents/skills/](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/skills)
+- [docs/](/Users/a-znk/code/ai-coding-assessment-toolkit/docs)
+- [prompts/](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts)
+- [templates/](/Users/a-znk/code/ai-coding-assessment-toolkit/templates)
+- [scripts/verify.sh](/Users/a-znk/code/ai-coding-assessment-toolkit/scripts/verify.sh)
 
-## What Stays In The Archive
+档案区：
 
-The active path deliberately excludes ECC's wide distribution and product surfaces, but the source body is preserved under [legacy/ecc-source/](/Users/a-znk/code/ai-coding-assessment-toolkit/legacy/ecc-source):
+- [legacy/ecc-source/](/Users/a-znk/code/ai-coding-assessment-toolkit/legacy/ecc-source)
 
-- cross-IDE distribution and install plumbing
-- command catalogs and hook systems
-- very large skill pools
-- business, release, and marketing docs
-- localization mirrors
-- platform narratives around multi-harness parity
+档案区保留了原始 ECC 的正文和平台表面层，用来做 lineage 审计和回溯，不是考试时默认要读的内容。
 
-They were not discarded as worthless. They were archived because they reduce exam focus. See [docs/migration-report.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/migration-report.md) for the actual retain/archive decisions.
+对人类最重要的入口是：
 
-## Self-Check
+- [docs/human-start-here.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/human-start-here.md)
+- [docs/exam-usage-guide.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/exam-usage-guide.md)
+- [prompts/zh-cn-scenario-prompts.md](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/zh-cn-scenario-prompts.md)
 
-Run the only official repo verification command:
+对 AI 最重要的入口是：
+
+- [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md)
+
+## 为什么保留 archive
+
+这次改造不是“把原仓库删光再重写”。为了满足继承式重构要求，原始 ECC 正文被保留在 archive 中，主路径文件则通过压缩迁移保留其高价值方法。具体保留、压缩、归档、删除决策都写在 [docs/migration-report.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/migration-report.md)。
+
+## 自检命令
+
+仓库唯一官方自检命令：
 
 ```bash
 ./scripts/verify.sh
 ```
 
-It checks the active exam path, the reduced skill count, lineage markers, the presence of the migration report, and the preserved ECC source corpus.
+它会检查：
+
+- 主路径核心文件是否存在
+- `.agents/skills/` 是否仍然只有 6 个 skill
+- 每个 skill 是否带有 `Source Lineage`
+- 旧 ECC 主路径表面层是否已退出当前仓库根目录
+- `legacy/ecc-source` 是否仍然保留
+
+## 一句话建议
+
+如果你时间很紧，先读 [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md)，然后直接去 [prompts/zh-cn-scenario-prompts.md](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/zh-cn-scenario-prompts.md) 复制一个最贴近你当前阶段的中文 prompt 开始做题。
