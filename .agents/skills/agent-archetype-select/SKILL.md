@@ -1,9 +1,26 @@
 ---
 name: agent-archetype-select
 description: Use only after prompt intake to classify the task as gateway/proxy/aggregator/BFF, tool-using assistant, retrieval assistant, or workflow agent, then choose the smallest suitable implementation path. Not for framework comparison or coding.
+origin: ECC-derived
 ---
 
 # Agent Archetype Select
+
+## Source Lineage
+
+Primary inherited sources:
+
+- `legacy/ecc-source/agents/architect.md`
+- `legacy/ecc-source/skills/agent-harness-construction/SKILL.md`
+- `legacy/ecc-source/skills/backend-patterns/SKILL.md`
+- `legacy/ecc-source/skills/api-design/SKILL.md`
+
+Inherited methods:
+
+- choose the smallest architecture that closes the loop
+- keep action spaces narrow and explicit
+- prefer stable inputs and deterministic outputs
+- reject overlapping abstractions and generic frameworks early
 
 ## When To Use
 
@@ -40,6 +57,17 @@ Choose `workflow agent` when the prompt centers on:
 - plan -> execute -> report
 - task state transitions or progress reporting
 
+## Selection Bias
+
+Choose the archetype that keeps the narrowest action space:
+
+- If the core value is routing or shaping external responses, choose `gateway`.
+- If the core value is selecting and calling one or a few tools, choose `tool-using assistant`.
+- If the core value is retrieving and grounding answers from a corpus, choose `retrieval assistant`.
+- If the core value is sequencing discrete steps and reporting status, choose `workflow agent`.
+
+If two archetypes seem plausible, pick the one with fewer moving parts and list the other as a non-goal.
+
 ## Output Format
 
 - Selected archetype:
@@ -52,3 +80,4 @@ Choose `workflow agent` when the prompt centers on:
 - do not combine multiple archetypes unless the prompt forces it
 - do not escalate to multi-agent orchestration by default
 - do not widen the scope because the architecture looks reusable
+- do not create a hybrid framework when a single archetype closes the exam loop

@@ -7,6 +7,8 @@ cd "$ROOT_DIR"
 required_paths=(
   "AGENTS.md"
   "README.md"
+  "docs/migration-report.md"
+  "legacy/ecc-source/AGENTS.md"
   ".agents/skills/mvp-scope-2h/SKILL.md"
   ".agents/skills/agent-archetype-select/SKILL.md"
   ".agents/skills/agent-contract-first/SKILL.md"
@@ -14,7 +16,7 @@ required_paths=(
   ".agents/skills/debug-fast-fail/SKILL.md"
   ".agents/skills/judge-facing-readme/SKILL.md"
   "templates/task-plan.md"
-  "templates/api-contract-template.md"
+  "templates/contract-template.md"
   "templates/readme-outline.md"
   "templates/final-checklist.md"
   "prompts/exam-kickoff.txt"
@@ -63,7 +65,13 @@ for path in "${legacy_paths[@]}"; do
   [[ ! -e "$path" ]] || fail "legacy path should not exist: $path"
 done
 
+while IFS= read -r skill_file; do
+  grep -q '^## Source Lineage' "$skill_file" || fail "missing Source Lineage section: $skill_file"
+done < <(find ".agents/skills" -mindepth 2 -maxdepth 2 -name 'SKILL.md' | sort)
+
 echo "verify: required files present"
 echo "verify: skill count = $skill_count"
+echo "verify: skill source lineage present"
 echo "verify: legacy ECC surfaces removed"
+echo "verify: preserved ECC source corpus present"
 echo "verify: PASS"

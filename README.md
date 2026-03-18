@@ -1,44 +1,56 @@
 # Agent Exam Harness
 
-This repository is a minimal exam harness for 2-hour agent-project coding tasks.
+This repository is an inheritance-based refactor of ECC for 2-hour agent-project coding exams.
 
-It is not a plugin pack, a multi-IDE distribution, or a long-running agent platform. It is a small repo that helps an AI or human quickly choose scope, choose the right archetype, define a contract, build the main path, add a few key tests, and write a clear submission.
+It is not a fresh greenfield rewrite, and it is not the original broad ECC product surface either. The active path is a compressed exam harness built from ECC's existing planning, search-first, TDD, verification, security, debugging, and documentation methods. The recovered source corpus is preserved read-only in [legacy/ecc-source/](/Users/a-znk/code/ai-coding-assessment-toolkit/legacy/ecc-source), and the explicit migration matrix lives in [docs/migration-report.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/migration-report.md).
+
+During an actual exam run, treat `legacy/ecc-source/` as archive material, not as the main path to follow.
+
+## What This Repo Optimizes For
+
+- higher delivery success in a 2-hour AI coding exam
+- lower context noise for the main agent
+- smaller skill surface with clearer trigger boundaries
+- clearer grading evidence for both AI scorers and human reviewers
+- reuse of ECC's real workflow experience instead of replacing it with brand-new generic text
 
 ## What It Supports
 
-The harness is intentionally scoped to four common exam archetypes:
+The active exam path is intentionally limited to four archetypes:
 
 1. `gateway / proxy / aggregator / BFF`
 2. `tool-using assistant / function-calling agent`
 3. `retrieval / knowledge assistant / lightweight RAG`
 4. `workflow / planner-executor / task automation`
 
-If a prompt drifts into multi-agent control planes, full RAG platforms, tenancy, billing, or complex orchestration, treat that as over-scope and cut it down.
+If a prompt drifts into multi-agent control planes, full RAG platforms, tenancy, billing, or complex orchestration, cut it down. That is inherited directly from ECC's anti-overdesign discipline, not added as marketing language.
 
-## How To Start
+## Start Here
 
-1. Read `AGENTS.md`.
-2. If your environment supports skills, use:
-   - `.agents/skills/mvp-scope-2h/`
-   - `.agents/skills/agent-archetype-select/`
-   - `.agents/skills/agent-contract-first/`
-3. If skills are unavailable, copy `prompts/exam-kickoff.txt` into your AI IDE.
-4. Use `templates/task-plan.md` to define scope and `templates/api-contract-template.md` to lock the contract.
+1. Read [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md).
+2. If skills are available, start with:
+   - [.agents/skills/mvp-scope-2h/SKILL.md](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/skills/mvp-scope-2h/SKILL.md)
+   - [.agents/skills/agent-archetype-select/SKILL.md](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/skills/agent-archetype-select/SKILL.md)
+   - [.agents/skills/agent-contract-first/SKILL.md](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/skills/agent-contract-first/SKILL.md)
+3. If skills are unavailable, paste [prompts/exam-kickoff.txt](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/exam-kickoff.txt) into your AI IDE.
+4. Use [templates/task-plan.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/task-plan.md) to define scope and [templates/contract-template.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/contract-template.md) to lock the contract.
 5. Implement the smallest runnable happy path.
 6. Add 1-3 critical-path tests.
-7. Write the final README using `templates/readme-outline.md`.
+7. Write the final README using [templates/readme-outline.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/readme-outline.md).
 8. Run `./scripts/verify.sh`.
 
-## How To Choose An Archetype
+## Why These Six Skills Exist
 
-Use `docs/exam-archetypes.md` first.
+ECC originally spread this behavior across agents, commands, rules, and a large skill pool. The active path compresses that body of work into six exam-specific skills:
 
-- Choose `gateway / proxy / aggregator / BFF` when the task is mostly about routing, normalization, forwarding, shaping responses, or composing multiple sources.
-- Choose `tool-using assistant` when the task is mostly about deciding which tool to call and returning a clean answer.
-- Choose `retrieval assistant` when the task is mostly about fetching, ranking, and grounding answers from a small knowledge source.
-- Choose `workflow agent` when the task is mostly about a short deterministic plan-execute-report loop.
+- `mvp-scope-2h`: planner + plan + search-first + context budgeting
+- `agent-archetype-select`: architect + harness-construction + backend/API pattern triage
+- `agent-contract-first`: architect + harness-construction + API/backend/security contract design
+- `minimal-test-gate`: tdd-guide + tdd-workflow + verification-loop + review discipline
+- `debug-fast-fail`: build-error-resolver + build-fix + verification-loop
+- `judge-facing-readme`: doc-updater + update-docs + save-session + verify
 
-If the prompt heavily mentions gateway, proxy, BFF, or aggregation, also read `docs/gateway-mvp-strategy.md`.
+Each skill carries its own `Source Lineage` section so the migration is inspectable.
 
 ## Repo Map
 
@@ -57,42 +69,44 @@ If the prompt heavily mentions gateway, proxy, BFF, or aggregation, also read `d
 ├── docs/
 │   ├── exam-archetypes.md
 │   ├── gateway-mvp-strategy.md
+│   ├── migration-report.md
 │   └── optional-subagent-usage.md
+├── legacy/
+│   └── ecc-source/
 ├── prompts/
 │   └── exam-kickoff.txt
 ├── scripts/
 │   └── verify.sh
 └── templates/
-    ├── task-plan.md
-    ├── api-contract-template.md
+    ├── contract-template.md
+    ├── final-checklist.md
     ├── readme-outline.md
-    └── final-checklist.md
+    └── task-plan.md
 ```
 
-## Default Working Style
+## Working Style
 
-- Single main agent by default
-- Minimal contract before implementation
-- Minimal happy path before extensibility
-- Few dependencies
-- A small test gate instead of broad coverage theater
-- README written for graders, not for marketing
+- one main agent owns final convergence
+- reuse-first before net-new implementation
+- contract before broad implementation
+- main happy path before extensibility
+- small test gate instead of broad coverage theater
+- README written for graders, not for release marketing
 
-Optional subagents are supported only as a light aid during analysis or review. They are not required to use this repo. See `docs/optional-subagent-usage.md`.
+Optional subagents remain available as a light analysis aid only. See [docs/optional-subagent-usage.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/optional-subagent-usage.md).
 
-## What Was Deliberately Cut
+## What Stays In The Archive
 
-This repo intentionally removes:
-- cross-IDE distribution layers
-- plugin manifests and install flows
-- command catalogs
-- hook systems
-- large skill pools
-- business and marketing docs
-- platform and release-management narrative
-- multi-language rules and framework encyclopedias
+The active path deliberately excludes ECC's wide distribution and product surfaces, but the source body is preserved under [legacy/ecc-source/](/Users/a-znk/code/ai-coding-assessment-toolkit/legacy/ecc-source):
 
-That content created noise for timed exam work and reduced trigger precision for AI assistants.
+- cross-IDE distribution and install plumbing
+- command catalogs and hook systems
+- very large skill pools
+- business, release, and marketing docs
+- localization mirrors
+- platform narratives around multi-harness parity
+
+They were not discarded as worthless. They were archived because they reduce exam focus. See [docs/migration-report.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/migration-report.md) for the actual retain/archive decisions.
 
 ## Self-Check
 
@@ -102,4 +116,4 @@ Run the only official repo verification command:
 ./scripts/verify.sh
 ```
 
-It checks that the minimal harness shape exists, that the skill surface stays small, and that legacy ECC surfaces are gone.
+It checks the active exam path, the reduced skill count, lineage markers, the presence of the migration report, and the preserved ECC source corpus.

@@ -1,5 +1,7 @@
 # Project Title
 
+This outline compresses ECC's `doc-updater`, `/update-docs`, `/save-session`, and `/verify` reporting habits into a grader-first README shape.
+
 ## Overview
 
 One short paragraph on what was built and what problem it solves.
@@ -12,15 +14,25 @@ One short paragraph on what was built and what problem it solves.
 
 ## How To Run
 
+Only list commands you actually used or verified.
+
 ```bash
 # commands here
 ```
 
 ## How To Verify
 
+List the real checks you ran, not the checks you wish existed.
+
 ```bash
 # commands here
 ```
+
+## Contract Summary
+
+- Main entry point:
+- Stable success shape:
+- Main failure behavior:
 
 ## Demo Flow
 

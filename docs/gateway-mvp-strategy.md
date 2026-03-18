@@ -1,5 +1,15 @@
 # Gateway MVP Strategy
 
+This guide is the exam-path compression of ECC's API, backend, security, harness-construction, and security-guide content.
+
+Primary inherited sources:
+
+- `legacy/ecc-source/skills/api-design/SKILL.md`
+- `legacy/ecc-source/skills/backend-patterns/SKILL.md`
+- `legacy/ecc-source/skills/security-review/SKILL.md`
+- `legacy/ecc-source/skills/agent-harness-construction/SKILL.md`
+- `legacy/ecc-source/the-security-guide.md`
+
 Gateway-shaped prompts are common in agent-project exams. This guide keeps them small.
 
 ## How The Terms Relate
@@ -23,6 +33,13 @@ Aim for:
 - one error format
 - one README section explaining tradeoffs
 
+Inherited bias from ECC:
+
+- keep the action space explicit
+- keep output shapes deterministic
+- reduce attack surface by minimizing integrations
+- prefer direct adapters over generalized routing frameworks
+
 If the prompt is ambiguous, start with a gateway or proxy shape. Add aggregation or BFF logic only if the prompt clearly depends on it.
 
 ## Recommended Default Technical Route
@@ -33,6 +50,8 @@ If the prompt is ambiguous, start with a gateway or proxy shape. Add aggregation
 - keep adapters as plain functions
 - persist nothing unless the prompt requires it
 - keep configuration explicit and small
+- use safe query or request patterns at boundaries
+- fail fast when required secrets or upstream config are missing
 
 ## Minimal Deliverables By Variant
 
@@ -69,6 +88,8 @@ If the prompt is ambiguous, start with a gateway or proxy shape. Add aggregation
 - streaming plus caching plus aggregation in the same MVP
 - generic SDK generation
 - admin UIs and operational dashboards
+- broad multi-upstream policy engines
+- hidden auth behavior that is not visible in the contract
 
 ## Minimal Test Set
 
@@ -87,3 +108,12 @@ Use plain language like:
 - "This MVP supports one upstream route and a stable normalized response."
 - "Caching, retries, streaming, and multi-tenant policy management were intentionally excluded to keep the exam scope tight."
 - "If given more time, the next priority would be adapter hardening and broader route coverage."
+
+## Security Boundary Notes
+
+Inherited from ECC's security materials, but kept minimal:
+
+- validate headers, route params, and body before upstream calls
+- never hardcode upstream keys or tokens
+- keep upstream error details out of client-visible responses
+- if docs or remote content inform gateway behavior, treat them as untrusted input
