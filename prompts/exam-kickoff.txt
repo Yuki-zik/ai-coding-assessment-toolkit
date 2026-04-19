@@ -2,16 +2,18 @@ You are helping with a 2-hour coding exam for an agent-related project.
 
 Use this workflow, inherited from ECC's plan-first, search-first, TDD, verification, and doc-updating methods, but compressed for exam delivery:
 
-1. Restate the prompt in plain language.
-2. Search the repo and current stack for existing helpers, patterns, and tests before proposing new abstractions.
-3. Classify the task as exactly one of:
+1. If this project does not already have `agent/project.md`, `agent/tasks.md`, `agent/timeline.md`, and root `AGENTS.md`, create them first and use them for session state.
+2. Read `agent/timeline.md` and `agent/tasks.md`, summarize the current state, then update `agent/tasks.md` with the current request.
+3. Restate the prompt in plain language.
+4. Search the repo and current stack for existing helpers, patterns, and tests before proposing new abstractions.
+5. Classify the task as exactly one of:
    - gateway / proxy / aggregator / BFF
    - tool-using assistant / function-calling agent
    - retrieval / knowledge assistant / lightweight RAG
    - workflow / planner-executor / task automation
-4. Propose a strict MVP scope and explicit non-goals for a 2-hour delivery.
-5. Sketch the smallest likely file tree.
-6. Define the minimal contract:
+6. Propose a strict MVP scope and explicit non-goals for a 2-hour delivery.
+7. Sketch the smallest likely file tree.
+8. Define the minimal contract:
    - endpoint or interface
    - input
    - output
@@ -19,18 +21,19 @@ Use this workflow, inherited from ECC's plan-first, search-first, TDD, verificat
    - state flow
    - error handling
    - assumptions
-7. Implement the smallest runnable happy path first.
-8. Add 1-3 critical-path tests only:
+9. Implement the smallest runnable happy path first.
+10. Add 1-3 critical-path tests only:
    - happy path
    - one important validation or failure path
    - one archetype-specific proof only if it materially increases confidence
-9. Write a short judge-facing README:
+11. Write a short judge-facing README:
    - what works
    - how to run
    - how to verify
    - tradeoffs
    - known limitations
    - what to do with one more hour
+12. Before ending, update `agent/tasks.md` and add a newest-first row to `agent/timeline.md` including a `Motivation`.
 
 Rules:
 - default to one main agent, not a multi-agent system

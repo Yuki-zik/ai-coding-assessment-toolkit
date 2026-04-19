@@ -43,6 +43,7 @@
 主要给 AI 助手看的：
 
 - [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md)
+- [docs/project-agent-workflow.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/project-agent-workflow.md)
 
 也就是说，`AGENTS.md` 不是默认给你先读的入口。它是为了 AI coding 环境自动读取仓库级指令而保留的。
 
@@ -52,18 +53,19 @@
 
 1. 先看 [docs/human-start-here.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/human-start-here.md)。
 2. 再看 [docs/exam-usage-guide.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/exam-usage-guide.md)。
-3. 如果环境支持 skills，让 AI 再去遵循 [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md) 和这些 skills：
+3. 如果你要让 AI 在**真实项目目录**里维护 agent 工作流，先看 [docs/project-agent-workflow.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/project-agent-workflow.md)，并在目标项目根目录初始化 `agent/`。
+4. 如果环境支持 skills，让 AI 再去遵循 [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md) 和这些 skills：
    - [.agents/skills/mvp-scope-2h/SKILL.md](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/skills/mvp-scope-2h/SKILL.md)
    - [.agents/skills/agent-archetype-select/SKILL.md](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/skills/agent-archetype-select/SKILL.md)
    - [.agents/skills/agent-contract-first/SKILL.md](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/skills/agent-contract-first/SKILL.md)
-4. 如果环境不支持 skills，直接复制 [prompts/exam-kickoff.txt](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/exam-kickoff.txt)。
-5. 如果你想直接用中文 prompt，去看 [prompts/zh-cn-scenario-prompts.md](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/zh-cn-scenario-prompts.md)。
-6. 用 [templates/task-plan.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/task-plan.md) 做范围收敛。
-7. 用 [templates/contract-template.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/contract-template.md) 先锁定 contract。
-8. 实现最小 happy path。
-9. 只补 1-3 个关键路径测试。
-10. 按 [templates/readme-outline.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/readme-outline.md) 收尾。
-11. 最后运行 `./scripts/verify.sh`。
+5. 如果环境不支持 skills，直接复制 [prompts/exam-kickoff.txt](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/exam-kickoff.txt)。
+6. 如果你想直接用中文 prompt，去看 [prompts/zh-cn-scenario-prompts.md](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/zh-cn-scenario-prompts.md)。
+7. 用 [templates/task-plan.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/task-plan.md) 做范围收敛。
+8. 用 [templates/contract-template.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/contract-template.md) 先锁定 contract。
+9. 实现最小 happy path。
+10. 只补 1-3 个关键路径测试。
+11. 按 [templates/readme-outline.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/readme-outline.md) 收尾。
+12. 如果该项目启用了项目侧 `agent/` 工作流，结束前更新目标项目里的 `agent/` 文档，然后运行 `./scripts/verify.sh`。
 
 ## 如果你是第一次用，建议这样读
 
@@ -84,12 +86,15 @@
 5. [prompts/zh-cn-scenario-prompts.md](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/zh-cn-scenario-prompts.md)
 作用：直接复制中文 prompt 给 AI，用来开题、debug、写 README。
 
-6. [templates/task-plan.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/task-plan.md) + [templates/contract-template.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/contract-template.md)
+6. [docs/project-agent-workflow.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/project-agent-workflow.md)
+作用：告诉 AI 如何在真实考试项目目录内部创建并维护 `agent/` 工作流。
+
+7. [templates/task-plan.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/task-plan.md) + [templates/contract-template.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/contract-template.md)
 作用：在真正动手写代码之前，先把 scope 和 contract 固定住。
 
-## 这 6 个 skills 是干什么的
+## 这 6 个核心 skills + 1 个可选 prompt skill 是干什么的
 
-原始 ECC 把这些能力分散在 agents、commands、rules 和大量 skills 里。现在压缩成 6 个考试型 skill：
+原始 ECC 把这些能力分散在 agents、commands、rules 和大量 skills 里。现在压缩成 6 个考试型 skill，再加 1 个可选的 prompt sidecar：
 
 - `mvp-scope-2h`
   作用：把题目压成 2 小时可交付范围
@@ -103,6 +108,13 @@
   作用：快速恢复主链路，不做大重构
 - `judge-facing-readme`
   作用：生成面向评委的交付说明
+
+另外补进了 1 个**可选外挂 skill**：
+
+- `prompt-master`
+  作用：当你要让 AI 帮你写 prompt、改 prompt、把 prompt 从一个 AI 工具适配到另一个 AI 工具时使用
+  位置：[.agents/skills/prompt-master/SKILL.md](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/skills/prompt-master/SKILL.md)
+  说明：这是从外部仓库 `nidhinjs/prompt-master` 接进来的可选能力，不是默认考试主路径
 
 每个 skill 里都有 `Source Lineage`，能直接看到它继承了哪些 ECC 旧文件。
 
@@ -126,6 +138,20 @@
 - Judge-Facing README 收尾
 - 让 AI 帮你继续改 prompt 的元提示
 
+如果环境支持 skills，而且你这一步的任务本身是“写 prompt / 改 prompt / 适配 prompt”，可以直接调用：
+
+- [.agents/skills/prompt-master/SKILL.md](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/skills/prompt-master/SKILL.md)
+
+## 规则层
+
+现在也把 ECC 原始 rule corpus 提取进了当前系统：
+
+- [.agents/rules/common/](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/rules/common)：跨语言的通用规则层
+- [.agents/rules/typescript/](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/rules/typescript) 等语言目录：语言特定覆盖层
+- [.agents/rules/README.md](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/rules/README.md)：规则优先级、结构和使用方式
+
+如果仓库级 [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md)、任务级 skill 和规则层发生冲突，优先级依次是：`AGENTS.md` / task-specific skill > `.agents/rules/common` > `.agents/rules/<language>`。
+
 ## 推荐工作流
 
 如果你不想想太多，考试时直接按这个套路走：
@@ -147,30 +173,39 @@
 ├── AGENTS.md
 ├── README.md
 ├── .agents/
-│   └── skills/
-│       ├── mvp-scope-2h/
-│       ├── agent-archetype-select/
-│       ├── agent-contract-first/
-│       ├── minimal-test-gate/
-│       ├── debug-fast-fail/
-│       └── judge-facing-readme/
+│   ├── skills/
+│   │   ├── mvp-scope-2h/
+│   │   ├── agent-archetype-select/
+│   │   ├── agent-contract-first/
+│   │   ├── minimal-test-gate/
+│   │   ├── debug-fast-fail/
+│   │   ├── judge-facing-readme/
+│   │   └── prompt-master/
+│   └── rules/
+│       ├── common/
+│       ├── typescript/
+│       ├── python/
+│       └── ...
 ├── docs/
 │   ├── exam-archetypes.md
 │   ├── exam-usage-guide.md
 │   ├── gateway-mvp-strategy.md
 │   ├── human-start-here.md
 │   ├── migration-report.md
-│   └── optional-subagent-usage.md
+│   ├── optional-subagent-usage.md
+│   └── project-agent-workflow.md
 ├── legacy/
 │   └── ecc-source/
 ├── prompts/
 │   ├── exam-kickoff.txt
 │   └── zh-cn-scenario-prompts.md
 ├── scripts/
+│   ├── init-project-agent-docs.sh
 │   └── verify.sh
 └── templates/
     ├── contract-template.md
     ├── final-checklist.md
+    ├── project-agent/
     ├── readme-outline.md
     └── task-plan.md
 ```
@@ -181,6 +216,7 @@
 
 - [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md)
 - [.agents/skills/](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/skills)
+- [.agents/rules/](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/rules)
 - [docs/](/Users/a-znk/code/ai-coding-assessment-toolkit/docs)
 - [prompts/](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts)
 - [templates/](/Users/a-znk/code/ai-coding-assessment-toolkit/templates)
@@ -196,11 +232,14 @@
 
 - [docs/human-start-here.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/human-start-here.md)
 - [docs/exam-usage-guide.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/exam-usage-guide.md)
+- [docs/project-agent-workflow.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/project-agent-workflow.md)
 - [prompts/zh-cn-scenario-prompts.md](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/zh-cn-scenario-prompts.md)
 
 对 AI 最重要的入口是：
 
 - [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md)
+- [.agents/rules/README.md](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/rules/README.md)
+- [docs/project-agent-workflow.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/project-agent-workflow.md)
 
 ## 为什么保留 archive
 
@@ -217,11 +256,12 @@
 它会检查：
 
 - 主路径核心文件是否存在
-- `.agents/skills/` 是否仍然只有 6 个 skill
+- 考试主路径的 6 个 skill 与可选 sidecar skill 是否齐全
+- `.agents/rules/common/` 和语言层规则是否存在
 - 每个 skill 是否带有 `Source Lineage`
 - 旧 ECC 主路径表面层是否已退出当前仓库根目录
 - `legacy/ecc-source` 是否仍然保留
 
 ## 一句话建议
 
-如果你时间很紧，先读 [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md)，然后直接去 [prompts/zh-cn-scenario-prompts.md](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/zh-cn-scenario-prompts.md) 复制一个最贴近你当前阶段的中文 prompt 开始做题。
+如果你时间很紧，先读 [docs/human-start-here.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/human-start-here.md) 和 [docs/exam-usage-guide.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/exam-usage-guide.md)，然后直接去 [prompts/zh-cn-scenario-prompts.md](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/zh-cn-scenario-prompts.md) 复制一个最贴近你当前阶段的中文 prompt 开始做题。

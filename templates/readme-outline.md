@@ -28,6 +28,13 @@ List the real checks you ran, not the checks you wish existed.
 # commands here
 ```
 
+## Test Evidence
+
+- Verification standard defined before implementation:
+- Critical paths covered:
+- Important failure or validation path covered:
+- What was not tested and why:
+
 ## Contract Summary
 
 - Main entry point:

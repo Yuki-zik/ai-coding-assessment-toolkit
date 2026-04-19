@@ -10,7 +10,7 @@
 
 ## 一句话总流程
 
-先定方向，再定范围，再定 contract，再做 happy path，再补最小测试，最后写清楚 README。
+先定方向，再定范围，再定 contract，再定最小验证标准，再做 happy path，再补最小测试，最后写清楚 README。
 
 不要反过来。
 
@@ -18,14 +18,19 @@
 
 考试中默认按这个顺序走：
 
-1. 先读 [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md)
-2. 再读 [docs/exam-archetypes.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/exam-archetypes.md)，判断题目属于哪类
-3. 用 [templates/task-plan.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/task-plan.md) 收敛范围
-4. 用 [templates/contract-template.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/contract-template.md) 锁定最小 contract
-5. 实现最小 happy path
-6. 用 [.agents/skills/minimal-test-gate/SKILL.md](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/skills/minimal-test-gate/SKILL.md) 或等价思路补 1-3 个关键测试
-7. 用 [templates/readme-outline.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/readme-outline.md) 收尾 README
-8. 最后运行 `./scripts/verify.sh`
+1. 先让 AI 读取 [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md)
+2. 如果你希望 AI 在真实考试项目目录里维护 agent 工作流，先看 [docs/project-agent-workflow.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/project-agent-workflow.md)
+3. 在目标项目根目录初始化 `agent/`
+4. 让 AI 读取目标项目中的 `agent/timeline.md` 和 `agent/tasks.md`
+5. 再读 [docs/exam-archetypes.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/exam-archetypes.md)，判断题目属于哪类
+6. 用 [templates/task-plan.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/task-plan.md) 收敛范围
+7. 用 [templates/contract-template.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/contract-template.md) 锁定最小 contract
+8. 先定义最小验收测试或最小验证方式
+9. 实现最小 happy path
+10. 用 [.agents/skills/minimal-test-gate/SKILL.md](/Users/a-znk/code/ai-coding-assessment-toolkit/.agents/skills/minimal-test-gate/SKILL.md) 或等价思路补 1-3 个关键测试
+11. 用 [templates/readme-outline.md](/Users/a-znk/code/ai-coding-assessment-toolkit/templates/readme-outline.md) 收尾 README
+12. 如果启用了项目侧 agent 工作流，更新目标项目中的 `agent/tasks.md` 和 `agent/timeline.md`
+13. 最后运行 `./scripts/verify.sh`
 
 ## 如果环境支持 skills
 
@@ -43,12 +48,14 @@
 - skills 是为了减少 AI 发散，不是为了增加流程复杂度
 - 不需要每个都强行用一遍
 - 如果项目已经明显卡在 debug 阶段，就直接切到 `debug-fast-fail`
+- 进入正式编码前，先把计划写进目标项目的 `agent/tasks.md`
+- 进入正式编码前，至少写下“要用什么测试或验证方式证明它真的工作”
 
 ## 如果环境不支持 skills
 
 直接退化成这条路径：
 
-1. 读 [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md)
+1. 让 AI 读 [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md)
 2. 复制 [prompts/exam-kickoff.txt](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/exam-kickoff.txt) 给 AI
 3. 如果你更习惯中文，直接用 [prompts/zh-cn-scenario-prompts.md](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/zh-cn-scenario-prompts.md)
 4. 手工参考 `templates/` 和 `docs/` 推进
@@ -98,6 +105,7 @@
 - 能跑通的一条 happy path
 - 必要的最小输入校验
 - 必要的最小错误返回
+- 至少一个事先定义好的验证点
 
 这个阶段不要追求：
 
@@ -112,6 +120,7 @@
 
 - 1-3 个关键路径测试
 - 修掉真正阻塞交付的 bug
+- bug fix 优先补回归测试，再修，再复验
 - 确认 contract 和真实行为一致
 
 ### 100-120 分钟
@@ -234,6 +243,7 @@
 - contract 还没定就开始铺业务逻辑
 - 一开始就加插件系统、队列、缓存、重试、后台任务
 - 为了 coverage 去补大量低价值测试
+- 修 bug 时直接改代码，却没有先证明 bug 被稳定复现
 - README 最后匆忙乱写，和真实实现不一致
 - 把 archive 区的旧 ECC 目录当成考试主路径来读
 
@@ -241,9 +251,12 @@
 
 提交前至少确认：
 
+- 如果启用了项目侧 agent 工作流，目标项目的 `agent/tasks.md` 状态已更新
+- 如果启用了项目侧 agent 工作流，目标项目的 `agent/timeline.md` 新增了本次条目，并包含 `Motivation`
 - 项目能启动
 - 一条 happy path 真能跑
 - 1-3 个关键测试存在
+- README 里写清楚测了什么、覆盖了哪些关键路径、哪些没测以及原因
 - README 里 run / verify 命令真实可用
 - 已实现范围写清楚
 - 刻意放弃的部分写清楚
@@ -252,6 +265,7 @@
 然后再运行：
 
 ```bash
+./scripts/init-project-agent-docs.sh /path/to/project
 ./scripts/verify.sh
 ```
 
@@ -259,4 +273,4 @@
 
 如果你只想记住一条：
 
-先看 [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md)，再选 archetype，再定 scope 和 contract，然后才写 happy path。
+先让 AI 读 [AGENTS.md](/Users/a-znk/code/ai-coding-assessment-toolkit/AGENTS.md)，再选 archetype，再定 scope 和 contract，然后才写 happy path。

@@ -15,24 +15,26 @@
 你现在在帮助我完成一个 2 小时 AI coding 笔试题，题目方向是 agent 相关项目。
 
 请严格按下面顺序工作：
-1. 先用中文复述题目，确认你理解的目标。
-2. 判断它更像哪一种 archetype：
+1. 先检查项目根目录是否存在 `agent/project.md`、`agent/tasks.md`、`agent/timeline.md`、根目录 `AGENTS.md`，如果没有就立即创建。
+2. 先读取 `agent/timeline.md` 和 `agent/tasks.md`，总结当前状态。
+3. 先用中文复述题目，确认你理解的目标。
+4. 判断它更像哪一种 archetype：
    - gateway / proxy / aggregator / BFF
    - tool-using assistant / function-calling agent
    - retrieval / knowledge assistant / lightweight RAG
    - workflow / planner-executor / task automation
-3. 先做范围收敛：给出 MVP scope、non-goals、happy path。
-4. 先给出最小文件树。
-5. 先定义最小 contract：
+5. 先做范围收敛：给出 MVP scope、non-goals、happy path。
+6. 先给出最小文件树。
+7. 先定义最小 contract：
    - endpoint / interface
    - input / output
    - tool contract（如果有）
    - state flow
    - error handling
    - assumptions
-6. 再开始实现最小可运行主链路。
-7. 只补 1-3 个关键路径测试。
-8. 最后输出 README 需要写的要点。
+8. 再开始实现最小可运行主链路。
+9. 只补 1-3 个关键路径测试。
+10. 最后输出 README 需要写的要点，并更新 `agent/tasks.md` 和 `agent/timeline.md`。
 
 规则：
 - 优先复用仓库已有代码和依赖，不要先造新框架
@@ -285,5 +287,32 @@ README 至少包含：
 - 让交付更适合评委阅读
 
 我的原始 prompt：
+[贴这里]
+```
+
+## 12. 用 Prompt Master 帮你写 Prompt
+
+```text
+请你不要直接执行任务，而是先扮演 prompt engineer，帮我为目标 AI 工具写一个可以直接复制的高质量 prompt。
+
+目标工具：
+[Claude Code / Cursor / ChatGPT / Gemini / Midjourney / 其他]
+
+请按这个顺序工作：
+1. 先确认目标工具是否明确；如果不明确，只问最多 3 个必要问题
+2. 提炼任务、上下文、约束、输入、输出格式、成功标准
+3. 如果我的要求过大，先帮我缩 scope
+4. 生成一个最终可复制的 prompt
+5. 再补 2 行说明：
+   - 这是给哪个工具的
+   - 这个 prompt 重点解决了什么歧义
+
+要求：
+- 不要讲长篇 prompting 理论
+- 不要一次输出多个互相竞争的 prompt，除非我明确要求
+- 优先让 prompt 可执行、边界清楚、少歧义
+- 如果是给 AI coding 工具写 prompt，要显式写 scope、files、constraints、stop conditions、verification
+
+我的需求如下：
 [贴这里]
 ```

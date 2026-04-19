@@ -15,7 +15,9 @@ This checklist compresses ECC's verification, review, and security gates into a 
 
 ## Tests
 
+- [ ] The minimum acceptance test or verification method was defined before implementation.
 - [ ] Critical-path tests exist.
+- [ ] For a bug fix, a regression test or explicit regression proof was added before the fix.
 - [ ] The most important check was rerun after the final code change.
 - [ ] Any intentionally missing test coverage is stated clearly.
 
@@ -28,6 +30,7 @@ This checklist compresses ECC's verification, review, and security gates into a 
 ## Submission Quality
 
 - [ ] Scope and non-goals are explicit.
+- [ ] README or handoff states what was tested, which critical paths were covered, and what was not tested.
 - [ ] Known limitations are written down.
 - [ ] Optional or unfinished work is labeled clearly.
 - [ ] No platform or marketing noise remains in the submission path.

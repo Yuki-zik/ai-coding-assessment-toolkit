@@ -9,6 +9,7 @@
 - `README.md`：给你快速认识仓库
 - `docs/human-start-here.md`：给你 1 分钟上手
 - `docs/exam-usage-guide.md`：给你考试里的实际操作顺序
+- `docs/project-agent-workflow.md`：给你把 agent 工作流落到真实项目目录里的方法
 - `prompts/zh-cn-scenario-prompts.md`：给你可直接复制给 AI 的中文 prompt
 - `AGENTS.md`：给 AI 助手的仓库级指令，不是给你先读的
 

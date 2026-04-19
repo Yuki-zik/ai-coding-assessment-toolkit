@@ -14,12 +14,15 @@ Primary inherited sources:
 - `legacy/ecc-source/commands/update-docs.md`
 - `legacy/ecc-source/commands/save-session.md`
 - `legacy/ecc-source/commands/verify.md`
+- `legacy/ecc-source/skills/verification-loop/SKILL.md`
+- `legacy/ecc-source/agents/tdd-guide.md`
 - `legacy/ecc-source/agents/code-reviewer.md`
 
 Inherited methods:
 
 - documentation must match the codebase reality
 - run and verify sections must come from actual commands, not assumptions
+- include testing evidence, not just a list of commands
 - summarize what worked, what failed, and what comes next
 - report risks clearly and avoid padded narrative
 
@@ -32,6 +35,7 @@ Use this after implementation and tests are done or intentionally capped.
 - a short README draft
 - clear run instructions
 - a verification section
+- a testing evidence section
 - explicit tradeoffs and limitations
 - one short next-steps section
 
@@ -41,6 +45,7 @@ Use this after implementation and tests are done or intentionally capped.
 - what works
 - how to run
 - how to verify
+- test evidence
 - assumptions and tradeoffs
 - known limitations
 - next hour
@@ -49,6 +54,8 @@ Use this after implementation and tests are done or intentionally capped.
 
 - derive run commands from the real project entrypoint
 - derive verify commands from the checks you actually ran
+- state which critical paths those checks cover
+- state what was not tested and why
 - state omitted work explicitly
 - if something failed or was skipped, say so plainly
 
@@ -58,6 +65,7 @@ Use this after implementation and tests are done or intentionally capped.
 - What works:
 - How to run:
 - How to verify:
+- Test evidence:
 - Tradeoffs and assumptions:
 - Known limitations:
 - If I had one more hour:
