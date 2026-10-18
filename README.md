@@ -262,6 +262,10 @@
 - 旧 ECC 主路径表面层是否已退出当前仓库根目录
 - `legacy/ecc-source` 是否仍然保留
 
+## 相关实践
+
+[蚂蚁 AI Coding 笔试复盘](https://a-znk-blog.vercel.app/posts/ant-ai-coding-review)记录了一次限时考试的准备、现场执行、踩坑与时间线，可与本仓库的范围收敛、最小验证和交付流程对照阅读。
+
 ## 一句话建议
 
 如果你时间很紧，先读 [docs/human-start-here.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/human-start-here.md) 和 [docs/exam-usage-guide.md](/Users/a-znk/code/ai-coding-assessment-toolkit/docs/exam-usage-guide.md)，然后直接去 [prompts/zh-cn-scenario-prompts.md](/Users/a-znk/code/ai-coding-assessment-toolkit/prompts/zh-cn-scenario-prompts.md) 复制一个最贴近你当前阶段的中文 prompt 开始做题。
