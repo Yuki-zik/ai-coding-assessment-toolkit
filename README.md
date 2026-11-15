@@ -264,7 +264,7 @@
 
 ## 相关实践
 
-[蚂蚁 AI Coding 笔试复盘](https://a-znk-blog.vercel.app/posts/ant-ai-coding-review)记录了一次限时考试的准备、现场执行、踩坑与时间线，可与本仓库的范围收敛、最小验证和交付流程对照阅读。
+[蚂蚁 AI Coding 笔试复盘](https://a-znk.com/posts/ant-ai-coding-review)（[English edition](https://a-znk.com/en/posts/ant-ai-coding-review)）记录了一次限时考试的准备、现场执行、踩坑与时间线，可与本仓库的范围收敛、最小验证和交付流程对照阅读。
 
 ## 一句话建议
 
